@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Fée Maison — Salon de thé, restaurant &amp; brocante à Grenade</title>
+<meta name="description" content="Située à Grenade, dans un écrin de verdure, La Fée Maison est un salon de thé, restaurant et brocante. Cuisine traditionnelle, thés 100% naturels, café bio solidaire, pâtisseries maison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ivory:#F6F1E7;
+  --cream:#FCF9F2;
+  --linen:#EFE7D8;
+  --ink:#2E2A23;
+  --ink-soft:#5C544A;
+  --sage:#7D8C72;
+  --sage-deep:#4E5C46;
+  --sage-mist:#E3E7DB;
+  --terra:#A8664B;
+  --gold:#A98F5F;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Karla',-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,.61,.21,1);
+  --dur:.7s;
+  --maxw:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  font-family:var(--sans);
+  background:var(--ivory);
+  color:var(--ink);
+  font-size:1.0625rem;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--sage);color:#fff}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button{cursor:pointer;font:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+
+/* paper grain */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ TYPO ============ */
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:.01em}
+.eyebrow{
+  font-family:var(--sans);font-size:.72rem;font-weight:600;
+  letter-spacing:.32em;text-transform:uppercase;color:var(--sage-deep);
+  display:flex;align-items:center;gap:.9rem;
+}
+.eyebrow::before{content:"";width:2.6rem;height:1px;background:var(--gold);flex-shrink:0}
+.section-title{font-size:clamp(2.1rem,4.6vw,3.4rem);margin:.85rem 0 1.4rem}
+.section-title em{font-style:italic;color:var(--terra)}
+
+/* ============ REVEAL ANIMATIONS ============ */
+.rv{opacity:0;transform:translateY(26px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);transition-delay:var(--d,0s);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .marquee-track{animation:none!important}
+  .leaf,.hero-art,.toile-stamp{animation:none!important}
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  transition:background .35s var(--ease),box-shadow .35s var(--ease),padding .35s var(--ease);
+  padding:1.2rem 0;
+}
+.nav.scrolled{background:rgba(252,249,242,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(46,42,35,.08);padding:.65rem 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand svg{width:44px;height:44px}
+.brand-name{font-family:var(--serif);font-size:1.35rem;letter-spacing:.02em;white-space:nowrap}
+.brand-name span{font-style:italic;color:var(--sage-deep)}
+.nav-links{display:flex;gap:2.1rem;align-items:center;list-style:none}
+.nav-links a{font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);position:relative;padding:.3rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--terra);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.nav-actions{display:flex;align-items:center;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  padding:.95rem 1.9rem;border:1px solid var(--ink);border-radius:999px;
+  color:var(--ink);background:transparent;
+  transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--cream);transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(46,42,35,.45)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.solid{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+.btn.solid:hover,.btn.solid:focus-visible{background:var(--ink);border-color:var(--ink)}
+.nav .btn{padding:.7rem 1.4rem}
+
+/* language toggle */
+.lang-toggle{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-soft);background:transparent;border:1px solid rgba(46,42,35,.28);
+  border-radius:999px;padding:.55rem .9rem;
+  transition:border-color .3s var(--ease),color .3s var(--ease),background .3s var(--ease);
+}
+.lang-toggle:hover,.lang-toggle:focus-visible{border-color:var(--ink);color:var(--ink)}
+.lang-toggle svg{width:14px;height:14px}
+.lang-toggle .lang-cur{color:var(--ink);font-weight:600}
+
+.burger{display:none;background:none;border:none;width:44px;height:44px;align-items:center;justify-content:center}
+.burger svg{width:26px;height:26px;stroke:var(--ink)}
+@media(max-width:880px){
+  .nav-links,.nav .btn{display:none}
+  .burger{display:flex}
+  .brand svg{width:38px;height:38px}
+  .brand-name{font-size:1.15rem}
+  .lang-toggle{padding:.5rem .7rem;gap:.35rem}
+  .nav-actions{gap:.5rem}
+  .mobile-menu{position:fixed;inset:0;background:var(--cream);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+  .mobile-menu.open{opacity:1;pointer-events:auto}
+  .mobile-menu a{font-family:var(--serif);font-size:2rem;color:var(--ink)}
+  .mobile-close{position:absolute;top:1.3rem;right:1.5rem;background:none;border:none;width:44px;height:44px}
+  .mobile-close svg{width:28px;height:28px;stroke:var(--ink)}
+}
+@media(min-width:881px){.mobile-menu{display:none}}
+
+/* ============ HERO ============ */
+.hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:7.5rem 0 4rem;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(3.2rem,8.5vw,6.6rem);font-weight:500}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);animation:rise 1s var(--ease) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s;font-style:italic;color:var(--sage-deep)}
+@keyframes rise{to{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero h1 .line span{transform:none;animation:none}}
+.hero-tag{margin:1.6rem 0 2.4rem;max-width:30rem;color:var(--ink-soft);font-size:1.1rem}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-meta{margin-top:3.2rem;display:flex;gap:2.4rem;flex-wrap:wrap;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.hero-meta b{display:block;font-family:var(--serif);font-size:1.25rem;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink)}
+
+.hero-art{position:relative;aspect-ratio:3/4;max-height:560px;margin-left:auto;width:100%;max-width:420px}
+.hero-art .frame{
+  position:absolute;inset:0;border-radius:999px 999px 12px 12px;
+  background:linear-gradient(165deg,var(--sage-mist),var(--linen) 60%,#E9DECB);
+  border:1px solid rgba(78,92,70,.25);overflow:hidden;
+}
+.hero-art .frame::after{content:"";position:absolute;inset:10px;border:1px solid rgba(78,92,70,.28);border-radius:inherit}
+.hero-fairy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.hero-fairy svg{width:62%;height:auto;color:var(--sage-deep)}
+.leaf{position:absolute;color:var(--sage);opacity:.8}
+.leaf svg{width:100%;height:100%}
+.leaf-1{width:54px;top:6%;left:-8%;animation:float 7s ease-in-out infinite}
+.leaf-2{width:38px;bottom:14%;right:-6%;animation:float 9s ease-in-out 1s infinite}
+.leaf-3{width:30px;top:38%;right:-12%;color:var(--gold);animation:float 8s ease-in-out .5s infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+.scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--ink-soft);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase}
+.scroll-cue::after{content:"";width:1px;height:46px;background:linear-gradient(var(--ink-soft),transparent);animation:cue 2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(prefers-reduced-motion:reduce){.scroll-cue::after{animation:none}}
+@media(max-width:880px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{max-width:330px;margin:0 auto;aspect-ratio:4/4.6}
+  .hero{padding-top:6.5rem}
+}
+
+/* ============ MARQUEE ============ */
+.marquee{background:var(--sage-deep);color:var(--ivory);overflow:hidden;padding:1rem 0;border-top:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.12)}
+.marquee-track{display:flex;width:max-content;animation:slide 36s linear infinite}
+.marquee-unit{display:flex;align-items:center;gap:1.6rem;padding-right:1.6rem;font-family:var(--serif);font-size:1.2rem;font-style:italic;white-space:nowrap}
+.marquee-unit i{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;display:inline-block}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ============ SECTIONS ============ */
+section{padding:clamp(4.5rem,9vw,8rem) 0;position:relative}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+@media(max-width:880px){.split{grid-template-columns:1fr}}
+.lede{color:var(--ink-soft);max-width:34rem}
+.lede + .lede{margin-top:1.1rem}
+.lede strong{color:var(--ink);font-weight:600}
+
+/* toile panel */
+.toile-panel{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--cream);border:1px solid rgba(78,92,70,.22);box-shadow:0 30px 60px -34px rgba(46,42,35,.4)}
+.toile-bg{position:absolute;inset:0;opacity:.5;background-size:130px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130' viewBox='0 0 130 130'%3E%3Cg fill='none' stroke='%237D8C72' stroke-width='1.2' opacity='.55'%3E%3Cpath d='M30 95c-8-14 2-30 16-30 2-12 20-14 26-4 12-6 26 4 22 18-2 8-10 12-18 11H42c-6 1-10-1-12 5z'/%3E%3Ccircle cx='98' cy='28' r='9'/%3E%3Cpath d='M98 19c0-6 5-9 9-9M98 37c0 6-5 9-9 9'/%3E%3Cpath d='M14 30c6-8 16-8 22 0-6 8-16 8-22 0z'/%3E%3Cpath d='M25 22v16'/%3E%3C/g%3E%3C/svg%3E")}
+.toile-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;text-align:center;padding:2rem}
+.toile-content svg{width:120px;height:auto;color:var(--sage-deep)}
+.toile-content p{font-family:var(--serif);font-style:italic;font-size:1.45rem;color:var(--sage-deep);max-width:18ch;line-height:1.3}
+.toile-stamp{position:absolute;top:1.1rem;right:1.1rem;width:74px;height:74px;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* values */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.4rem}
+.value{background:var(--cream);border:1px solid rgba(78,92,70,.18);border-radius:12px;padding:1.7rem 1.5rem;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.value:hover{transform:translateY(-5px);box-shadow:0 22px 40px -28px rgba(46,42,35,.4)}
+.value svg{width:30px;height:30px;color:var(--terra);margin-bottom:1rem}
+.value h3{font-size:1.3rem;margin-bottom:.4rem}
+.value p{font-size:.95rem;color:var(--ink-soft)}
+@media(max-width:880px){.values{grid-template-columns:1fr}}
+
+/* ============ CARTE ============ */
+.carte{background:var(--cream);border-top:1px solid rgba(78,92,70,.16);border-bottom:1px solid rgba(78,92,70,.16)}
+.carte-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.4rem,3vw,2.4rem)}
+@media(max-width:880px){.menu-grid{grid-template-columns:1fr}}
+.menu-card{
+  background:var(--ivory);border:1px solid rgba(78,92,70,.2);border-radius:14px;
+  padding:2.1rem 2rem;position:relative;overflow:hidden;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
+}
+.menu-card:hover{transform:translateY(-6px);box-shadow:0 28px 50px -30px rgba(46,42,35,.45);border-color:var(--sage)}
+.menu-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sage),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.menu-card:hover::before{transform:scaleX(1)}
+.menu-card .ico{width:46px;height:46px;border-radius:50%;background:var(--sage-mist);display:flex;align-items:center;justify-content:center;margin-bottom:1.3rem}
+.menu-card .ico svg{width:24px;height:24px;color:var(--sage-deep)}
+.menu-card h3{font-size:1.65rem;margin-bottom:.65rem}
+.menu-card p{font-size:.97rem;color:var(--ink-soft)}
+.menu-items{margin-top:1.3rem;list-style:none}
+.menu-items li{display:flex;align-items:baseline;gap:.6rem;font-size:.95rem;padding:.45rem 0;color:var(--ink)}
+.menu-items li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--terra);flex-shrink:0;transform:translateY(-2px)}
+.menu-items i{font-style:italic;color:var(--ink-soft);font-size:.88rem}
+
+/* ============ BROCANTE ============ */
+.brocante{background:var(--sage-deep);color:var(--ivory);overflow:hidden}
+.brocante .eyebrow{color:var(--gold)}
+.brocante .eyebrow::before{background:var(--gold)}
+.brocante .section-title em{color:#D9C8A8}
+.brocante .lede{color:rgba(246,241,231,.78)}
+.brocante-art{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.b-tile{border:1px solid rgba(246,241,231,.25);border-radius:12px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;background:rgba(246,241,231,.05);transition:background .35s var(--ease),transform .35s var(--ease)}
+.b-tile:hover{background:rgba(246,241,231,.12);transform:translateY(-4px)}
+.b-tile svg{width:42px;height:42px;color:#D9C8A8}
+.b-tile span{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:rgba(246,241,231,.85);text-align:center;padding:0 .5rem}
+.b-quote{margin-top:2.6rem;padding-left:1.4rem;border-left:2px solid var(--gold);font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.45;color:#EDE5D3;max-width:30rem}
+
+/* ============ INFOS ============ */
+.infos-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.5rem,6vw,5rem)}
+@media(max-width:880px){.infos-grid{grid-template-columns:1fr}}
+.hours{list-style:none;margin-top:1.8rem;border-top:1px solid rgba(78,92,70,.25)}
+.hours li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.85rem 0;border-bottom:1px solid rgba(78,92,70,.25);font-size:.98rem}
+.hours li span:first-child{font-weight:600;letter-spacing:.06em}
+.hours li span:last-child{font-family:var(--serif);font-style:italic;color:var(--ink-soft);text-align:right}
+.hours li.closed span:last-child{color:var(--terra)}
+.contact-card{background:var(--cream);border:1px solid rgba(78,92,70,.2);border-radius:16px;padding:clamp(1.8rem,4vw,2.8rem);box-shadow:0 30px 60px -38px rgba(46,42,35,.45)}
+.contact-card h3{font-size:1.9rem;margin-bottom:1.4rem}
+.contact-line{display:flex;gap:1rem;align-items:flex-start;padding:.9rem 0;border-bottom:1px solid rgba(78,92,70,.15)}
+.contact-line:last-of-type{border-bottom:none}
+.contact-line svg{width:21px;height:21px;color:var(--sage-deep);flex-shrink:0;margin-top:.2rem}
+.contact-line a{border-bottom:1px solid transparent;transition:border-color .25s,color .25s}
+.contact-line a:hover{color:var(--terra);border-color:var(--terra)}
+.contact-line small{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.15rem}
+.contact-card .btn{margin-top:1.6rem;width:100%;justify-content:center}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);color:rgba(246,241,231,.75);padding:3.5rem 0 2rem}
+.foot-inner{display:flex;flex-direction:column;align-items:center;gap:1.4rem;text-align:center}
+.foot-inner svg{width:54px;height:54px;color:var(--ivory)}
+.foot-name{font-family:var(--serif);font-size:1.7rem;color:var(--ivory)}
+.foot-tag{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase}
+.foot-links{display:flex;gap:1.8rem;flex-wrap:wrap;justify-content:center;font-size:.85rem}
+.foot-links a{transition:color .25s}
+.foot-links a:hover{color:var(--ivory)}
+.foot-legal{display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:center;font-size:.75rem;letter-spacing:.08em}
+.foot-legal button{background:none;border:none;color:rgba(246,241,231,.55);letter-spacing:inherit;font-size:inherit;text-transform:uppercase;transition:color .25s;padding:.2rem 0}
+.foot-legal button:hover,.foot-legal button:focus-visible{color:var(--ivory)}
+.foot-copy{font-size:.75rem;opacity:.55;margin-top:.6rem}
+
+/* ============ MODAL ============ */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:1.5rem}
+.modal.open{display:flex}
+.modal-backdrop{position:absolute;inset:0;background:rgba(46,42,35,.55);backdrop-filter:blur(3px)}
+.modal-panel{
+  position:relative;background:var(--cream);max-width:680px;width:100%;max-height:85vh;overflow-y:auto;
+  border-radius:16px;padding:clamp(1.8rem,4vw,3rem);border:1px solid rgba(78,92,70,.2);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.55);
+  animation:modalIn .4s var(--ease);
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.modal-panel{animation:none}}
+.modal-panel h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:.4rem}
+.modal-eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:.8rem}
+.modal-body h3{font-size:1.2rem;margin:1.6rem 0 .4rem;color:var(--ink)}
+.modal-body p{font-size:.95rem;color:var(--ink-soft);margin-bottom:.6rem}
+.modal-body a{color:var(--terra);border-bottom:1px solid currentColor}
+.legal-note{margin-top:1.6rem;padding:.9rem 1.1rem;background:rgba(168,102,75,.08);border-left:3px solid var(--terra);border-radius:6px;font-size:.85rem;color:var(--ink)}
+.modal-close{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border:none;background:rgba(78,92,70,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .25s}
+.modal-close:hover{background:rgba(78,92,70,.18)}
+.modal-close svg{width:22px;height:22px;stroke:var(--ink)}
+
+a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="brand" aria-label="La Fée Maison">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.4"/>
+        <use href="#fairy" x="14" y="12" width="36" height="36"/>
+      </svg>
+      <span class="brand-name">La <span>Fée</span> Maison</span>
+    </a>
+    <nav aria-label="Navigation">
+      <ul class="nav-links">
+        <li><a href="#esprit" data-i18n="nav.esprit">L'esprit</a></li>
+        <li><a href="#carte" data-i18n="nav.carte">La carte</a></li>
+        <li><a href="#brocante" data-i18n="nav.brocante">Brocante</a></li>
+        <li><a href="#infos" data-i18n="nav.infos">Infos</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langToggle" aria-label="Switch to English">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
+        <span class="lang-cur" id="langCur">EN</span>
+      </button>
+      <a class="btn" href="tel:+33695333149">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.92.34 1.82.66 2.68a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.4-1.23a2 2 0 0 1 2.11-.45c.86.32 1.76.54 2.68.66A2 2 0 0 1 22 16.92z"/></svg>
+        <span data-i18n="nav.reserve">Réserver</span>
+      </a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor"/></svg>
+  </button>
+  <a href="#esprit" data-i18n="nav.esprit">L'esprit</a>
+  <a href="#carte" data-i18n="nav.carte">La carte</a>
+  <a href="#brocante" data-i18n="nav.brocante">Brocante</a>
+  <a href="#infos" data-i18n="nav.infos">Infos</a>
+  <a href="tel:+33695333149" style="font-size:1.2rem;font-family:var(--sans);letter-spacing:.15em">06 95 33 31 49</a>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" aria-label="La Fée Maison">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow rv">Grenade — Haute-Garonne</p>
+      <h1>
+        <span class="line"><span>La Fée</span></span>
+        <span class="line"><span>Maison</span></span>
+      </h1>
+      <p class="hero-tag rv" style="--d:.25s" data-i18n="hero.tag">Salon de thé, restaurant &amp; brocante, niché dans un écrin de verdure. Cuisine traditionnelle, thés 100&nbsp;% naturels et pâtisseries maison — dans une ambiance cosy et conviviale.</p>
+      <div class="hero-ctas rv" style="--d:.4s">
+        <a class="btn solid" href="#carte" data-i18n="hero.cta1">Découvrir la carte</a>
+        <a class="btn" href="#infos" data-i18n="hero.cta2">Nous trouver</a>
+      </div>
+      <div class="hero-meta rv" style="--d:.55s">
+        <div data-i18n="hero.meta1">Thés<b>100 % naturels</b></div>
+        <div data-i18n="hero.meta2">Café<b>Bio &amp; solidaire</b></div>
+        <div data-i18n="hero.meta3">Pâtisseries<b>Faites maison</b></div>
+      </div>
+    </div>
+    <div class="hero-art rv" style="--d:.3s">
+      <div class="frame"></div>
+      <div class="hero-fairy">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><use href="#fairy" width="36" height="36"/></svg>
+      </div>
+      <div class="leaf leaf-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><use href="#euca"/></svg></div>
+      <div class="leaf leaf-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><use href="#euca"/></svg></div>
+      <div class="leaf leaf-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><use href="#euca"/></svg></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span data-i18n="hero.scroll">Défiler</span></div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ============ L'ESPRIT ============ -->
+<section id="esprit">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow rv" data-i18n="esprit.eyebrow">L'esprit de la maison</p>
+        <h2 class="section-title rv" style="--d:.1s" data-i18n="esprit.title">Un écrin de verdure, <em>une parenthèse</em> hors du temps</h2>
+        <p class="lede rv" style="--d:.2s" data-i18n="esprit.p1">Poussez la porte de La Fée Maison et laissez la magie opérer. Entre les fauteuils chinés, la vaisselle ancienne et le parfum des gâteaux qui sortent du four, chaque détail invite à ralentir.</p>
+        <p class="lede rv" style="--d:.3s" data-i18n="esprit.p2">Ici, tout est fait avec le cœur : une <strong>cuisine traditionnelle</strong> généreuse, des <strong>thés 100&nbsp;% naturels</strong> choisis avec soin, un <strong>café bio et solidaire</strong> — à savourer sur place ou à emporter.</p>
+      </div>
+      <div class="toile-panel rv" style="--d:.2s">
+        <div class="toile-bg" aria-hidden="true"></div>
+        <div class="toile-content">
+          <svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 34h58v14c0 16-13 28-29 28S22 64 22 48V34z"/>
+            <path d="M80 38h10a10 10 0 0 1 0 20h-11"/>
+            <path d="M14 84h74"/>
+            <path d="M36 26c0-5 4-5 4-10M52 26c0-5 4-5 4-10M68 26c0-5 4-5 4-10" opacity=".7"/>
+          </svg>
+          <p data-i18n="esprit.toile">« Ambiance cosy et conviviale »</p>
+        </div>
+        <svg class="toile-stamp" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><path id="circ" d="M50 14a36 36 0 1 1 0 72 36 36 0 1 1 0-72"/></defs>
+          <text font-size="11.5" letter-spacing="2.5" fill="#4E5C46" font-family="Karla,sans-serif"><textPath href="#circ">FAIT MAISON · GRENADE · DEPUIS TOUJOURS ·</textPath></text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="values">
+      <div class="value rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        <h3 data-i18n="value1.h">Produits naturels</h3>
+        <p data-i18n="value1.p">Thés sélectionnés sans arômes artificiels, café bio issu d'une filière solidaire.</p>
+      </div>
+      <div class="value rv" style="--d:.12s">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <h3 data-i18n="value2.h">Tout fait maison</h3>
+        <p data-i18n="value2.p">Banoffée, tiramisu, tartes de saison… nos douceurs naissent chaque matin dans notre cuisine.</p>
+      </div>
+      <div class="value rv" style="--d:.24s">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18v2a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8v-2Z"/><path d="M7 11V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4"/></svg>
+        <h3 data-i18n="value3.h">Comme à la maison</h3>
+        <p data-i18n="value3.p">Un salon chaleureux où chaque meuble a une histoire — et peut repartir avec vous.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LA CARTE ============ -->
+<section id="carte" class="carte">
+  <div class="wrap">
+    <div class="carte-head">
+      <div>
+        <p class="eyebrow rv" data-i18n="carte.eyebrow">La carte</p>
+        <h2 class="section-title rv" style="--d:.1s" data-i18n="carte.title">Des douceurs <em>qui font du bien</em></h2>
+      </div>
+      <p class="lede rv" style="--d:.2s;max-width:24rem" data-i18n="carte.lede">La carte évolue au fil des saisons et de l'humeur de la fée. Voici un avant-goût…</p>
+    </div>
+    <div class="menu-grid">
+      <article class="menu-card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Z"/><path d="M7 2v2M11 2v2M15 2v2" opacity=".7"/></svg></div>
+        <h3 data-i18n="card1.h">Pâtisseries maison</h3>
+        <p data-i18n="card1.p">Préparées chaque jour, servies sur de la vaisselle chinée.</p>
+        <ul class="menu-items">
+          <li data-i18n="card1.i1">Banoffée <i>— caramel, banane, chantilly</i></li>
+          <li data-i18n="card1.i2">Tiramisu <i>— recette de famille</i></li>
+          <li data-i18n="card1.i3">Tarte aux nectarines <i>— selon la saison</i></li>
+          <li data-i18n="card1.i4">Gâteaux du jour <i>— à découvrir sur l'ardoise</i></li>
+        </ul>
+      </article>
+      <article class="menu-card rv" style="--d:.1s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></div>
+        <h3 data-i18n="card2.h">Thés 100 % naturels</h3>
+        <p data-i18n="card2.p">Une sélection fine, infusée dans des théières anciennes.</p>
+        <ul class="menu-items">
+          <li data-i18n="card2.i1">Thés verts &amp; blancs <i>— délicats et parfumés</i></li>
+          <li data-i18n="card2.i2">Thés noirs <i>— corsés, parfaits au goûter</i></li>
+          <li data-i18n="card2.i3">Infusions <i>— verveine, tilleul, mélanges maison</i></li>
+        </ul>
+      </article>
+      <article class="menu-card rv" style="--d:.2s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h12Z"/><path d="M17 10h1a3 3 0 0 1 0 6h-1"/></svg></div>
+        <h3 data-i18n="card3.h">Café bio &amp; solidaire</h3>
+        <p data-i18n="card3.p">Un café qui a du sens, torréfié avec respect pour les producteurs.</p>
+        <ul class="menu-items">
+          <li data-i18n="card3.i1">Espresso, allongé, noisette</li>
+          <li data-i18n="card3.i2">Cappuccino gourmand</li>
+          <li data-i18n="card3.i3">À emporter <i>— pour les fées pressées</i></li>
+        </ul>
+      </article>
+      <article class="menu-card rv" style="--d:.3s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18v2a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8v-2Z"/><path d="M12 3c-2 2-2 4 0 6M8 4c-1.4 1.5-1.4 3 0 4.5M16 4c-1.4 1.5-1.4 3 0 4.5" opacity=".7"/></svg></div>
+        <h3 data-i18n="card4.h">Cuisine traditionnelle</h3>
+        <p data-i18n="card4.p">Le midi, une cuisine de marché simple et généreuse.</p>
+        <ul class="menu-items">
+          <li data-i18n="card4.i1">Plat du jour <i>— selon le marché</i></li>
+          <li data-i18n="card4.i2">Assiettes gourmandes</li>
+          <li data-i18n="card4.i3">Sur place ou à emporter</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BROCANTE ============ -->
+<section id="brocante" class="brocante">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow rv" data-i18n="brocante.eyebrow">La brocante</p>
+      <h2 class="section-title rv" style="--d:.1s" data-i18n="brocante.title">Ici, tout <em>(ou presque)</em> est à chiner</h2>
+      <p class="lede rv" style="--d:.2s" data-i18n="brocante.p">La table où vous prenez le thé, la tasse que vous tenez, le fauteuil qui vous accueille… La Fée Maison est aussi une brocante vivante. Chaque objet a été déniché avec amour et attend une nouvelle maison.</p>
+      <p class="b-quote rv" style="--d:.3s" data-i18n="brocante.quote">« Vous avez aimé votre tasse ? Repartez avec. »</p>
+    </div>
+    <div class="brocante-art">
+      <div class="b-tile rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19V9a6 6 0 0 1 12 0v10"/><path d="M4 19h16M6 13h12M9 19v2M15 19v2"/></svg><span data-i18n="tile1">Fauteuils anciens</span></div>
+      <div class="b-tile rv" style="--d:.1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Z"/></svg><span data-i18n="tile2">Vaisselle fleurie</span></div>
+      <div class="b-tile rv" style="--d:.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span data-i18n="tile3">Horloges &amp; objets</span></div>
+      <div class="b-tile rv" style="--d:.3s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M4 21h16M9 21v-6h6v6"/></svg><span data-i18n="tile4">Meubles de famille</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INFOS ============ -->
+<section id="infos">
+  <div class="wrap infos-grid">
+    <div>
+      <p class="eyebrow rv" data-i18n="infos.eyebrow">Infos pratiques</p>
+      <h2 class="section-title rv" style="--d:.1s" data-i18n="infos.title">Venez prendre <em>le thé</em></h2>
+      <p class="lede rv" style="--d:.2s" data-i18n="infos.p">À deux pas de la halle de Grenade, La Fée Maison vous accueille toute la semaine — sur place ou à emporter.</p>
+      <ul class="hours rv" style="--d:.3s">
+        <li><span data-i18n="hours.d1">Mardi — Vendredi</span><span data-i18n="hours.t1">9h00 – 18h00</span></li>
+        <li><span data-i18n="hours.d2">Samedi</span><span data-i18n="hours.t2">9h30 – 18h30</span></li>
+        <li><span data-i18n="hours.d3">Dimanche</span><span data-i18n="hours.t3">Brunch sur réservation</span></li>
+        <li class="closed"><span data-i18n="hours.d4">Lundi</span><span data-i18n="hours.t4">Repos de la fée</span></li>
+      </ul>
+      <p class="lede rv" style="--d:.35s;font-size:.85rem;margin-top:1rem;font-style:italic" data-i18n="infos.note">Horaires donnés à titre indicatif — confirmez par téléphone ou sur Instagram.</p>
+    </div>
+    <div class="contact-card rv" style="--d:.2s">
+      <h3>La Fée Maison</h3>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div data-i18n="contact.address"><small>Adresse</small>Grenade-sur-Garonne, Haute-Garonne (31)</div>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.92.34 1.82.66 2.68a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.4-1.23a2 2 0 0 1 2.11-.45c.86.32 1.76.54 2.68.66A2 2 0 0 1 22 16.92z"/></svg>
+        <div><small data-i18n="contact.phoneLabel">Téléphone</small><a href="tel:+33695333149">+33 6 95 33 31 49</a></div>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+        <div><small>Instagram</small><a href="https://www.instagram.com/la_fee_maison_grenade" target="_blank" rel="noopener">@la_fee_maison_grenade</a></div>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7M6 10v10h4v-6h4v6h4V10"/></svg>
+        <div data-i18n="contact.service"><small>Service</small>Sur place ou à emporter</div>
+      </div>
+      <a class="btn solid" href="tel:+33695333149" data-i18n="contact.btn">Réserver une table</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot-inner">
+    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><use href="#fairy" width="36" height="36"/></svg>
+    <div>
+      <div class="foot-name">La Fée Maison</div>
+      <div class="foot-tag" data-i18n="foot.tag">Salon de thé · Restaurant · Brocante</div>
+    </div>
+    <div class="foot-links">
+      <a href="#esprit" data-i18n="nav.esprit">L'esprit</a>
+      <a href="#carte" data-i18n="nav.carte">La carte</a>
+      <a href="#brocante" data-i18n="nav.brocante">Brocante</a>
+      <a href="https://www.instagram.com/la_fee_maison_grenade" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="foot-legal">
+      <button type="button" data-modal="modalLegal" data-i18n="foot.legal">Mentions légales</button>
+      <button type="button" data-modal="modalPrivacy" data-i18n="foot.privacy">Confidentialité</button>
+    </div>
+    <p class="foot-copy" data-i18n="foot.copy">© 2026 La Fée Maison — Grenade. Fait avec amour, comme nos gâteaux.</p>
+  </div>
+</footer>
+
+<!-- ============ LEGAL MODALS ============ -->
+<div class="modal" id="modalLegal" role="dialog" aria-modal="true" aria-labelledby="modalLegalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button class="modal-close" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor"/></svg>
+    </button>
+    <p class="modal-eyebrow" data-i18n="legal.eyebrow">Informations légales</p>
+    <h2 id="modalLegalTitle" data-i18n="legal.title">Mentions légales</h2>
+    <div class="modal-body" data-i18n="legal.body"></div>
+  </div>
+</div>
+
+<div class="modal" id="modalPrivacy" role="dialog" aria-modal="true" aria-labelledby="modalPrivacyTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button class="modal-close" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor"/></svg>
+    </button>
+    <p class="modal-eyebrow" data-i18n="privacy.eyebrow">Vie privée</p>
+    <h2 id="modalPrivacyTitle" data-i18n="privacy.title">Politique de confidentialité</h2>
+    <div class="modal-body" data-i18n="privacy.body"></div>
+  </div>
+</div>
+
+<!-- ============ SHARED SVG DEFS (fairy + eucalyptus) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="fairy" viewBox="0 0 36 36">
+      <g stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M17 13C13 8 6.5 6 3.5 8.5c-1.6 1.4-.6 4.6 2 6.5 2.4 1.8 6.6 2.6 10 1.5" fill="currentColor" fill-opacity=".12"/>
+        <path d="M17.5 15.5c-4-.5-8.5.8-9.8 3.4-.9 1.9 1 3.9 4 3.6 2.8-.3 5.3-2 6.5-4.5" fill="currentColor" fill-opacity=".12"/>
+        <path d="M19 13c4-5 10.5-7 13.5-4.5 1.6 1.4.6 4.6-2 6.5-2.4 1.8-6.6 2.6-10 1.5" fill="currentColor" fill-opacity=".12"/>
+        <path d="M18.5 15.5c4-.5 8.5.8 9.8 3.4.9 1.9-1 3.9-4 3.6-2.8-.3-5.3-2-6.5-4.5" fill="currentColor" fill-opacity=".12"/>
+        <circle cx="18" cy="9.4" r="2.5" fill="currentColor"/>
+        <path d="M18 12.2c-1.2 2.6-1.6 5.4-1 8.2l-2.6 8c2.4-1 4.8-1 7.2 0l-2.6-8c.6-2.8.2-5.6-1-8.2Z" fill="currentColor"/>
+        <path d="M26.5 27.5l1.8 1.8M28.3 27.5l-1.8 1.8M27.4 26.2v3.4M25.7 27.9h3.4" stroke-width=".9"/>
+      </g>
+    </symbol>
+    <symbol id="euca" viewBox="0 0 24 24">
+      <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none">
+        <path d="M12 22C12 14 12 8 12 2"/>
+        <path d="M12 18c-3 0-5-2-5-5 3 0 5 2 5 5ZM12 13c3 0 5-2 5-5-3 0-5 2-5 5ZM12 8c-2.6 0-4.3-1.7-4.3-4.3C10.3 3.7 12 5.4 12 8Z" fill="currentColor" fill-opacity=".18"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+(function(){
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== TRANSLATIONS ===== */
+  var I18N = {
+    fr: {
+      '_title': 'La Fée Maison — Salon de thé, restaurant & brocante à Grenade',
+      '_marquee': 'Salon de thé <i></i> Cuisine traditionnelle <i></i> Brocante <i></i> Thés 100&nbsp;% naturels <i></i> Café bio solidaire <i></i> Pâtisseries maison <i></i> Sur place ou à emporter <i></i>',
+      '_langBtn': 'EN',
+      '_langAria': 'Switch to English',
+      'nav.esprit': "L'esprit", 'nav.carte': 'La carte', 'nav.brocante': 'Brocante', 'nav.infos': 'Infos', 'nav.reserve': 'Réserver',
+      'hero.tag': 'Salon de thé, restaurant &amp; brocante, niché dans un écrin de verdure. Cuisine traditionnelle, thés 100&nbsp;% naturels et pâtisseries maison — dans une ambiance cosy et conviviale.',
+      'hero.cta1': 'Découvrir la carte', 'hero.cta2': 'Nous trouver',
+      'hero.meta1': 'Thés<b>100 % naturels</b>', 'hero.meta2': 'Café<b>Bio &amp; solidaire</b>', 'hero.meta3': 'Pâtisseries<b>Faites maison</b>',
+      'hero.scroll': 'Défiler',
+      'esprit.eyebrow': "L'esprit de la maison",
+      'esprit.title': 'Un écrin de verdure, <em>une parenthèse</em> hors du temps',
+      'esprit.p1': "Poussez la porte de La Fée Maison et laissez la magie opérer. Entre les fauteuils chinés, la vaisselle ancienne et le parfum des gâteaux qui sortent du four, chaque détail invite à ralentir.",
+      'esprit.p2': "Ici, tout est fait avec le cœur : une <strong>cuisine traditionnelle</strong> généreuse, des <strong>thés 100&nbsp;% naturels</strong> choisis avec soin, un <strong>café bio et solidaire</strong> — à savourer sur place ou à emporter.",
+      'esprit.toile': '« Ambiance cosy et conviviale »',
+      'value1.h': 'Produits naturels', 'value1.p': "Thés sélectionnés sans arômes artificiels, café bio issu d'une filière solidaire.",
+      'value2.h': 'Tout fait maison', 'value2.p': 'Banoffée, tiramisu, tartes de saison… nos douceurs naissent chaque matin dans notre cuisine.',
+      'value3.h': 'Comme à la maison', 'value3.p': 'Un salon chaleureux où chaque meuble a une histoire — et peut repartir avec vous.',
+      'carte.eyebrow': 'La carte', 'carte.title': 'Des douceurs <em>qui font du bien</em>',
+      'carte.lede': "La carte évolue au fil des saisons et de l'humeur de la fée. Voici un avant-goût…",
+      'card1.h': 'Pâtisseries maison', 'card1.p': 'Préparées chaque jour, servies sur de la vaisselle chinée.',
+      'card1.i1': 'Banoffée <i>— caramel, banane, chantilly</i>', 'card1.i2': 'Tiramisu <i>— recette de famille</i>', 'card1.i3': 'Tarte aux nectarines <i>— selon la saison</i>', 'card1.i4': "Gâteaux du jour <i>— à découvrir sur l'ardoise</i>",
+      'card2.h': 'Thés 100 % naturels', 'card2.p': 'Une sélection fine, infusée dans des théières anciennes.',
+      'card2.i1': 'Thés verts &amp; blancs <i>— délicats et parfumés</i>', 'card2.i2': 'Thés noirs <i>— corsés, parfaits au goûter</i>', 'card2.i3': 'Infusions <i>— verveine, tilleul, mélanges maison</i>',
+      'card3.h': 'Café bio &amp; solidaire', 'card3.p': 'Un café qui a du sens, torréfié avec respect pour les producteurs.',
+      'card3.i1': 'Espresso, allongé, noisette', 'card3.i2': 'Cappuccino gourmand', 'card3.i3': 'À emporter <i>— pour les fées pressées</i>',
+      'card4.h': 'Cuisine traditionnelle', 'card4.p': 'Le midi, une cuisine de marché simple et généreuse.',
+      'card4.i1': 'Plat du jour <i>— selon le marché</i>', 'card4.i2': 'Assiettes gourmandes', 'card4.i3': 'Sur place ou à emporter',
+      'brocante.eyebrow': 'La brocante', 'brocante.title': 'Ici, tout <em>(ou presque)</em> est à chiner',
+      'brocante.p': 'La table où vous prenez le thé, la tasse que vous tenez, le fauteuil qui vous accueille… La Fée Maison est aussi une brocante vivante. Chaque objet a été déniché avec amour et attend une nouvelle maison.',
+      'brocante.quote': '« Vous avez aimé votre tasse ? Repartez avec. »',
+      'tile1': 'Fauteuils anciens', 'tile2': 'Vaisselle fleurie', 'tile3': 'Horloges &amp; objets', 'tile4': 'Meubles de famille',
+      'infos.eyebrow': 'Infos pratiques', 'infos.title': 'Venez prendre <em>le thé</em>',
+      'infos.p': 'À deux pas de la halle de Grenade, La Fée Maison vous accueille toute la semaine — sur place ou à emporter.',
+      'hours.d1': 'Mardi — Vendredi', 'hours.t1': '9h00 – 18h00', 'hours.d2': 'Samedi', 'hours.t2': '9h30 – 18h30',
+      'hours.d3': 'Dimanche', 'hours.t3': 'Brunch sur réservation', 'hours.d4': 'Lundi', 'hours.t4': 'Repos de la fée',
+      'infos.note': 'Horaires donnés à titre indicatif — confirmez par téléphone ou sur Instagram.',
+      'contact.address': '<small>Adresse</small>Grenade-sur-Garonne, Haute-Garonne (31)',
+      'contact.phoneLabel': 'Téléphone',
+      'contact.service': '<small>Service</small>Sur place ou à emporter',
+      'contact.btn': 'Réserver une table',
+      'foot.tag': 'Salon de thé · Restaurant · Brocante',
+      'foot.legal': 'Mentions légales', 'foot.privacy': 'Confidentialité',
+      'foot.copy': '© 2026 La Fée Maison — Grenade. Fait avec amour, comme nos gâteaux.',
+      'legal.eyebrow': 'Informations légales', 'legal.title': 'Mentions légales',
+      'legal.body': "<p>Conformément à la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), les informations suivantes sont portées à la connaissance des utilisateurs du site.</p>"
+        + "<h3>Éditeur du site</h3><p><strong>La Fée Maison</strong> — Salon de thé, restaurant &amp; brocante<br>[Forme juridique et capital social — à compléter]<br>[Adresse complète], 31330 Grenade-sur-Garonne, France<br>Téléphone&nbsp;: <a href='tel:+33695333149'>+33 6 95 33 31 49</a><br>E-mail&nbsp;: [adresse e-mail — à compléter]<br>SIRET&nbsp;: [numéro — à compléter] · RCS&nbsp;: [ville et numéro — à compléter]</p>"
+        + "<h3>Directeur de la publication</h3><p>[Nom et prénom du responsable — à compléter]</p>"
+        + "<h3>Hébergement</h3><p>[Nom de l'hébergeur — à compléter]<br>[Adresse de l'hébergeur — à compléter]<br>[Téléphone de l'hébergeur — à compléter]</p>"
+        + "<h3>Propriété intellectuelle</h3><p>L'ensemble des contenus de ce site (textes, visuels, logo, mise en page) est la propriété de La Fée Maison, sauf mention contraire. Toute reproduction ou représentation, totale ou partielle, sans autorisation écrite préalable, est interdite.</p>"
+        + "<h3>Crédits</h3><p>Polices&nbsp;: Cormorant Garamond &amp; Karla (Google Fonts). Icônes&nbsp;: dessins vectoriels originaux.</p>"
+        + "<p class='legal-note'>⚠ Les mentions entre crochets [ … ] doivent être complétées avec les informations officielles de l'établissement avant la mise en ligne.</p>",
+      'privacy.eyebrow': 'Vie privée', 'privacy.title': 'Politique de confidentialité',
+      'privacy.body': "<p>La Fée Maison attache de l'importance au respect de votre vie privée. Cette page explique notre approche, conformément au Règlement Général sur la Protection des Données (RGPD).</p>"
+        + "<h3>Données collectées</h3><p>Ce site est un site vitrine&nbsp;: il ne contient aucun formulaire et ne collecte aucune donnée personnelle à votre insu. Si vous nous contactez par téléphone ou via Instagram, les informations transmises ne sont utilisées que pour répondre à votre demande.</p>"
+        + "<h3>Cookies et stockage local</h3><p>Ce site n'utilise aucun cookie publicitaire ni outil de suivi. Seule une préférence technique (la langue choisie) est conservée localement dans votre navigateur pour votre confort de navigation. Ce stockage est strictement fonctionnel et ne nécessite pas de consentement.</p>"
+        + "<h3>Vos droits</h3><p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression des données vous concernant. Pour toute demande, contactez-nous au <a href='tel:+33695333149'>+33 6 95 33 31 49</a> ou par e-mail [adresse — à compléter].</p>"
+        + "<p class='legal-note'>⚠ L'adresse e-mail de contact doit être complétée avant la mise en ligne.</p>"
+    },
+    en: {
+      '_title': 'La Fée Maison — Tea room, restaurant & antiques in Grenade',
+      '_marquee': 'Tea room <i></i> Traditional cuisine <i></i> Antiques <i></i> 100% natural teas <i></i> Organic fair-trade coffee <i></i> Homemade pastries <i></i> Eat in or take away <i></i>',
+      '_langBtn': 'FR',
+      '_langAria': 'Passer au français',
+      'nav.esprit': 'The spirit', 'nav.carte': 'The menu', 'nav.brocante': 'Antiques', 'nav.infos': 'Visit', 'nav.reserve': 'Book',
+      'hero.tag': 'A tea room, restaurant &amp; antiques shop nestled in a haven of greenery. Traditional cuisine, 100% natural teas and homemade pastries — in a cosy, convivial atmosphere.',
+      'hero.cta1': 'Explore the menu', 'hero.cta2': 'Find us',
+      'hero.meta1': 'Teas<b>100% natural</b>', 'hero.meta2': 'Coffee<b>Organic &amp; fair</b>', 'hero.meta3': 'Pastries<b>Homemade</b>',
+      'hero.scroll': 'Scroll',
+      'esprit.eyebrow': 'The spirit of the house',
+      'esprit.title': 'A haven of greenery, <em>a moment</em> out of time',
+      'esprit.p1': 'Step through the door of La Fée Maison and let the magic happen. Among the vintage armchairs, the antique china and the scent of cakes fresh from the oven, every detail invites you to slow down.',
+      'esprit.p2': 'Here, everything is made with heart: generous <strong>traditional cuisine</strong>, carefully chosen <strong>100% natural teas</strong>, and <strong>organic, fair-trade coffee</strong> — to enjoy in or take away.',
+      'esprit.toile': '“A cosy, convivial atmosphere”',
+      'value1.h': 'Natural products', 'value1.p': 'Teas selected without artificial flavourings, organic coffee from a fair-trade supply chain.',
+      'value2.h': 'All homemade', 'value2.p': 'Banoffee, tiramisu, seasonal tarts… our treats are born each morning in our own kitchen.',
+      'value3.h': 'Just like home', 'value3.p': 'A warm tea room where every piece of furniture has a story — and can leave with you.',
+      'carte.eyebrow': 'The menu', 'carte.title': 'Sweet things <em>that do you good</em>',
+      'carte.lede': "The menu changes with the seasons and the fairy's mood. Here is a little taste…",
+      'card1.h': 'Homemade pastries', 'card1.p': 'Prepared every day, served on vintage china.',
+      'card1.i1': 'Banoffee <i>— caramel, banana, whipped cream</i>', 'card1.i2': 'Tiramisu <i>— a family recipe</i>', 'card1.i3': 'Nectarine tart <i>— in season</i>', 'card1.i4': 'Cakes of the day <i>— see the chalkboard</i>',
+      'card2.h': '100% natural teas', 'card2.p': 'A fine selection, brewed in antique teapots.',
+      'card2.i1': 'Green &amp; white teas <i>— delicate and fragrant</i>', 'card2.i2': 'Black teas <i>— full-bodied, perfect for tea-time</i>', 'card2.i3': 'Infusions <i>— verbena, lime blossom, house blends</i>',
+      'card3.h': 'Organic &amp; fair-trade coffee', 'card3.p': 'Coffee with meaning, roasted with respect for growers.',
+      'card3.i1': 'Espresso, lungo, macchiato', 'card3.i2': 'Indulgent cappuccino', 'card3.i3': 'Take away <i>— for fairies in a hurry</i>',
+      'card4.h': 'Traditional cuisine', 'card4.p': 'At lunchtime, simple and generous market cooking.',
+      'card4.i1': 'Dish of the day <i>— from the market</i>', 'card4.i2': 'Gourmet plates', 'card4.i3': 'Eat in or take away',
+      'brocante.eyebrow': 'The antiques', 'brocante.title': 'Here, almost <em>everything</em> is for sale',
+      'brocante.p': 'The table where you take your tea, the cup in your hand, the armchair welcoming you… La Fée Maison is also a living antiques shop. Every object was found with love and is waiting for a new home.',
+      'brocante.quote': '“Loved your cup? Take it home with you.”',
+      'tile1': 'Vintage armchairs', 'tile2': 'Floral tableware', 'tile3': 'Clocks &amp; curios', 'tile4': 'Family furniture',
+      'infos.eyebrow': 'Practical info', 'infos.title': 'Come for <em>a cup of tea</em>',
+      'infos.p': "Just steps from Grenade's covered market, La Fée Maison welcomes you all week — to eat in or take away.",
+      'hours.d1': 'Tuesday — Friday', 'hours.t1': '9:00 – 18:00', 'hours.d2': 'Saturday', 'hours.t2': '9:30 – 18:30',
+      'hours.d3': 'Sunday', 'hours.t3': 'Brunch by reservation', 'hours.d4': 'Monday', 'hours.t4': 'The fairy rests',
+      'infos.note': 'Opening hours are indicative — please confirm by phone or on Instagram.',
+      'contact.address': '<small>Address</small>Grenade-sur-Garonne, Haute-Garonne (31)',
+      'contact.phoneLabel': 'Phone',
+      'contact.service': '<small>Service</small>Eat in or take away',
+      'contact.btn': 'Book a table',
+      'foot.tag': 'Tea room · Restaurant · Antiques',
+      'foot.legal': 'Legal notice', 'foot.privacy': 'Privacy',
+      'foot.copy': '© 2026 La Fée Maison — Grenade. Made with love, just like our cakes.',
+      'legal.eyebrow': 'Legal information', 'legal.title': 'Legal notice',
+      'legal.body': "<p>In accordance with French Act no. 2004-575 of 21 June 2004 on confidence in the digital economy (LCEN), the following information is made available to users of this website.</p>"
+        + "<h3>Site publisher</h3><p><strong>La Fée Maison</strong> — Tea room, restaurant &amp; antiques<br>[Legal form and share capital — to be completed]<br>[Full address], 31330 Grenade-sur-Garonne, France<br>Phone: <a href='tel:+33695333149'>+33 6 95 33 31 49</a><br>Email: [email address — to be completed]<br>SIRET: [number — to be completed] · Trade register: [city and number — to be completed]</p>"
+        + "<h3>Publication director</h3><p>[Name of the person responsible — to be completed]</p>"
+        + "<h3>Hosting</h3><p>[Host name — to be completed]<br>[Host address — to be completed]<br>[Host phone — to be completed]</p>"
+        + "<h3>Intellectual property</h3><p>All content on this site (text, visuals, logo, layout) is the property of La Fée Maison unless otherwise stated. Any reproduction or representation, in whole or in part, without prior written permission is prohibited.</p>"
+        + "<h3>Credits</h3><p>Fonts: Cormorant Garamond &amp; Karla (Google Fonts). Icons: original vector drawings.</p>"
+        + "<p class='legal-note'>⚠ The items in brackets [ … ] must be completed with the establishment's official information before going live.</p>",
+      'privacy.eyebrow': 'Privacy', 'privacy.title': 'Privacy policy',
+      'privacy.body': "<p>La Fée Maison cares about respecting your privacy. This page explains our approach, in accordance with the General Data Protection Regulation (GDPR).</p>"
+        + "<h3>Data collected</h3><p>This is a showcase website: it contains no forms and collects no personal data without your knowledge. If you contact us by phone or via Instagram, the information you share is used only to respond to your request.</p>"
+        + "<h3>Cookies and local storage</h3><p>This site uses no advertising cookies or tracking tools. Only one technical preference (your chosen language) is stored locally in your browser for your convenience. This storage is strictly functional and requires no consent.</p>"
+        + "<h3>Your rights</h3><p>Under the GDPR, you have the right to access, rectify and delete your data. For any request, contact us on <a href='tel:+33695333149'>+33 6 95 33 31 49</a> or by email [address — to be completed].</p>"
+        + "<p class='legal-note'>⚠ The contact email address must be completed before going live.</p>"
+    }
+  };
+
+  /* ===== LANGUAGE ===== */
+  var track = document.getElementById('marqueeTrack');
+  var langCur = document.getElementById('langCur');
+  var langToggle = document.getElementById('langToggle');
+  var lang = 'fr';
+  try { var saved = localStorage.getItem('lfm-lang'); if (saved === 'fr' || saved === 'en') lang = saved; } catch(e){}
+
+  function buildMarquee(){
+    var unit = I18N[lang]['_marquee'];
+    track.innerHTML = '<span class="marquee-unit">'+unit+'</span><span class="marquee-unit">'+unit+'</span>';
+  }
+
+  function applyLang(){
+    var dict = I18N[lang];
+    document.documentElement.lang = lang;
+    document.title = dict['_title'];
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] != null) el.innerHTML = dict[key];
+    });
+    langCur.textContent = dict['_langBtn'];
+    langToggle.setAttribute('aria-label', dict['_langAria']);
+    buildMarquee();
+    try { localStorage.setItem('lfm-lang', lang); } catch(e){}
+  }
+
+  langToggle.addEventListener('click', function(){
+    lang = (lang === 'fr') ? 'en' : 'fr';
+    applyLang();
+  });
+
+  applyLang();
+
+  /* ===== SCROLL REVEAL ===== */
+  var els = document.querySelectorAll('.rv');
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ===== NAV SCROLLED STATE ===== */
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ===== MOBILE MENU ===== */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+  var closeBtn = document.getElementById('mobileClose');
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function(){ setMenu(true); });
+  closeBtn.addEventListener('click', function(){ setMenu(false); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+
+  /* ===== LEGAL MODALS ===== */
+  var lastFocus = null;
+  function openModal(id){
+    var m = document.getElementById(id);
+    if (!m) return;
+    lastFocus = document.activeElement;
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var c = m.querySelector('.modal-close');
+    if (c) c.focus();
+  }
+  function closeModal(m){
+    m.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-modal]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openModal(btn.getAttribute('data-modal')); });
+  });
+  document.querySelectorAll('.modal').forEach(function(m){
+    m.querySelectorAll('[data-close]').forEach(function(el){
+      el.addEventListener('click', function(){ closeModal(m); });
+    });
+  });
+
+  /* ===== ESCAPE KEY ===== */
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    setMenu(false);
+    document.querySelectorAll('.modal.open').forEach(closeModal);
+  });
+})();
+</script>
+</body>
+</html>
